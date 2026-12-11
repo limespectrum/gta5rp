@@ -4514,11 +4514,10 @@ body.char2-active .filter-btn.active[data-col="col-fraction"]:hover {
 <span class="date-online"><span class="online-dot-mini"></span><span id="onlineCount">—</span> онлайн</span>
       </span>
       <a href="./winter_pass" class="winter-pass-btn" title="Зимний пропуск" aria-label="Зимний пропуск">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           <path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.5 9.5L6 12l-2.5 2.5M20.5 9.5L18 12l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>Зимний пропуск</span>
       </a>
     </div>
 
@@ -5719,74 +5718,77 @@ loadHiddenColumns();
 body.char2-active .date-online { color: rgba(100, 255, 140, 0.55); }
 
 
-  /* ── Кнопка «Зимний пропуск» — справа от даты ── */
+  /* ── Неоновая снежинка «Зимний пропуск» справа от даты ── */
   .date-info { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .date-display { position: relative; }
   .winter-pass-btn {
     pointer-events: auto;
     position: absolute;
-    left: 50%;
-    bottom: calc(100% + 8px);
-    transform: translateX(-50%);
-    margin-left: 0;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    margin: 0;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    height: 36px;
-    padding: 0 16px 0 13px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(185,230,255,0.88);
-    background: linear-gradient(135deg, rgba(78,180,235,0.42), rgba(66,118,190,0.34));
-    color: #f5fcff;
-    font-family: monospace;
-    font-size: 0.68rem;
-    font-weight: 900;
-    letter-spacing: 1.25px;
-    text-transform: uppercase;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(155,220,255,0.72);
+    background: radial-gradient(circle, rgba(105,205,255,0.34) 0%, rgba(55,130,205,0.18) 58%, rgba(25,70,130,0.08) 100%);
+    color: #bdeaff;
     text-decoration: none;
-    white-space: nowrap;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
+    z-index: 4;
     box-shadow:
-      0 0 8px rgba(125,210,255,0.58),
-      0 0 18px rgba(82,170,235,0.38),
-      0 5px 16px rgba(30,105,175,0.22),
-      inset 0 1px 0 rgba(255,255,255,0.18);
-    text-shadow:
-      0 0 4px rgba(220,248,255,0.95),
-      0 0 10px rgba(105,205,255,0.9);
-    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      0 0 7px rgba(125,220,255,0.82),
+      0 0 16px rgba(64,178,255,0.62),
+      0 0 26px rgba(55,120,215,0.28),
+      inset 0 0 8px rgba(185,238,255,0.16);
+    animation: winterIcePulse 2.2s ease-in-out infinite;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   }
   .winter-pass-btn svg {
     flex-shrink: 0;
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     filter:
-      drop-shadow(0 0 3px rgba(210,247,255,0.95))
-      drop-shadow(0 0 7px rgba(90,195,255,0.85));
-    transition: transform 0.4s ease;
+      drop-shadow(0 0 2px rgba(235,252,255,1))
+      drop-shadow(0 0 5px rgba(120,210,255,1))
+      drop-shadow(0 0 9px rgba(55,145,255,0.72));
+    transition: transform 0.35s ease;
   }
   .winter-pass-btn:hover {
-    border-color: rgba(210,240,255,0.95);
-    background: linear-gradient(135deg, rgba(105,205,250,0.52), rgba(82,145,205,0.42));
-    color: #fff;
+    border-color: rgba(220,247,255,0.98);
+    background: radial-gradient(circle, rgba(145,225,255,0.48) 0%, rgba(70,160,225,0.28) 58%, rgba(35,90,160,0.12) 100%);
+    color: #effcff;
     box-shadow:
-      0 0 10px rgba(145,225,255,0.72),
-      0 0 22px rgba(94,190,255,0.52),
-      0 7px 20px rgba(42,125,190,0.28),
-      inset 0 1px 0 rgba(255,255,255,0.22);
+      0 0 9px rgba(175,235,255,0.92),
+      0 0 20px rgba(85,190,255,0.78),
+      0 0 34px rgba(55,135,235,0.42),
+      inset 0 0 10px rgba(210,248,255,0.22);
   }
-  .winter-pass-btn:hover svg { transform: rotate(60deg); }
-  .winter-pass-btn:active { transform: translateX(-50%) scale(0.96); }
-  /* планшет: сохраняем название над датой */
-  @media (min-width: 701px) and (max-width: 1150px) {
-    .winter-pass-btn {
-      height: 32px;
-      padding: 0 11px;
-      gap: 5px;
-      font-size: 0.56rem;
-      letter-spacing: 0.75px;
+  .winter-pass-btn:hover svg { transform: rotate(60deg) scale(1.08); }
+  .winter-pass-btn:active { transform: translateY(-50%) scale(0.92); }
+  @keyframes winterIcePulse {
+    0%, 100% {
+      filter: brightness(0.95);
+      box-shadow:
+        0 0 6px rgba(125,220,255,0.72),
+        0 0 14px rgba(64,178,255,0.48),
+        0 0 24px rgba(55,120,215,0.22),
+        inset 0 0 8px rgba(185,238,255,0.14);
+    }
+    50% {
+      filter: brightness(1.18);
+      box-shadow:
+        0 0 10px rgba(155,235,255,0.95),
+        0 0 21px rgba(72,188,255,0.72),
+        0 0 34px rgba(55,145,235,0.38),
+        inset 0 0 11px rgba(210,248,255,0.22);
     }
   }
   @media (max-width: 700px) {
@@ -5797,30 +5799,26 @@ body.char2-active .date-online { color: rgba(100, 255, 140, 0.55); }
       gap: 12px;
     }
     .winter-pass-btn {
-      left: 50%;
-      bottom: calc(100% + 5px);
-      transform: translateX(-50%);
-      height: 30px;
-      padding: 0 10px;
-      gap: 5px;
-      font-size: 0.58rem;
-      letter-spacing: 0.75px;
+      left: calc(100% + 6px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      bottom: auto;
     }
-    .winter-pass-btn svg { width: 16px; height: 16px; }
-    .winter-pass-btn:active { transform: translateX(-50%) scale(0.96); }
+    .winter-pass-btn svg { width: 19px; height: 19px; }
+    .winter-pass-btn:active { transform: translateY(-50%) scale(0.92); }
   }
   @media (max-width: 370px) {
     .date-display { gap: 8px; padding: 4px 8px; }
     .winter-pass-btn {
-      width: auto;
-      max-width: calc(100vw - 32px);
-      height: 28px;
-      padding: 0 8px;
-      justify-content: center;
-      font-size: 0.52rem;
-      letter-spacing: 0.55px;
+      left: calc(100% + 4px);
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
     }
-    .winter-pass-btn svg { width: 14px; height: 14px; }
+    .winter-pass-btn svg { width: 18px; height: 18px; }
   }
 
 /* Онлайн-счётчик — кликабельный */
