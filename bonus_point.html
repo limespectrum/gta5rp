@@ -1144,9 +1144,15 @@
   @media (max-width:700px) {
     .total-split > .date-display {
       position: relative;
+      left: auto;
+      top: auto;
       transform: none;
+      width: max-content;
+      max-width: calc(100vw - 96px);
+      min-width: 0;
       justify-content: center;
       margin: 4px auto;
+      overflow: visible;
     }
   }
   @media (max-width:700px){
@@ -5793,10 +5799,10 @@ body.char2-active .date-online { color: rgba(100, 255, 140, 0.55); }
   }
   @media (max-width: 700px) {
     .date-display {
-      flex-direction: row;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 2px;
     }
     .winter-pass-btn {
       left: calc(100% + 6px);
