@@ -3,6 +3,9 @@
     "site": "gta-rp",
     "public": ".",
     "cleanUrls": true,
+    "redirects": [
+      { "source": "/gta5rp_bp", "destination": "/bonus_point", "type": 301 }
+    ],
     "ignore": ["firebase.json", "vercel.json", "**/.*", "**/node_modules/**"]
   }
 }
