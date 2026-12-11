@@ -383,7 +383,7 @@ html .srv-m,html[data-theme="glass"] .srv-m{background:#101522;-webkit-backdrop-
       <div class="er"><div class="en"><b>Задания по <span class="sfv" data-b="180">180</span></b></div><div class="xstp" data-k="a" data-max="4"><button type="button" class="xb" data-d="-1" aria-label="Заданий по 180 меньше">−</button><span class="sv" id="va">0</span><button type="button" class="xb" data-d="1" aria-label="Заданий по 180 больше">+</button></div><span class="ev sfv" id="ea">0</span></div>
       <div class="er"><div class="en"><b>Задания по <span class="sfv" data-b="60">60</span></b></div><div class="xstp" data-k="b" data-max="6"><button type="button" class="xb" data-d="-1" aria-label="Заданий по 60 меньше">−</button><span class="sv" id="vb">0</span><button type="button" class="xb" data-d="1" aria-label="Заданий по 60 больше">+</button></div><span class="ev sfv" id="eb">0</span></div>
       <div class="er"><div class="en"><b>События по <span class="sfv" data-b="140">140</span></b></div><div class="xstp" data-k="e" data-max="2"><button type="button" class="xb" data-d="-1" aria-label="Событий меньше">−</button><span class="sv" id="ve">0</span><button type="button" class="xb" data-d="1" aria-label="Событий больше">+</button></div><span class="ev sfv" id="ee">0</span></div>
-      <div class="er o"><div class="en"><b>Онлайн</b></div><span class="ev sfv" id="eo">400</span><div class="seg" id="onl"><button type="button" data-o="0">Нет</button><button type="button" data-o="4">4 ч</button><button type="button" data-o="5">5 ч</button><button type="button" data-o="6" class="on">6 ч</button></div></div>
+      <div class="er o"><div class="en"><b>Онлайн</b></div><span class="ev sfv" id="eo">0</span><div class="seg" id="onl"><button type="button" data-o="0" class="on">Нет</button><button type="button" data-o="4">4 ч</button><button type="button" data-o="5">5 ч</button><button type="button" data-o="6">6 ч</button></div></div>
       <div class="er"><div class="en"><b>Недельные по <span class="sfv" data-b="400">400</span></b></div><div class="xstp" data-k="w" data-max="5"><button type="button" class="xb" data-d="-1" aria-label="Недельных заданий меньше">−</button><span class="sv" id="vw">0</span><button type="button" class="xb" data-d="1" aria-label="Недельных заданий больше">+</button></div><span class="ev sfv" id="ew">0</span></div>
     </div>
     <label class="chip w st" id="stChip"><input type="checkbox" id="streak" checked><span>Стрик 7 дней <i id="sti">50 в день, 300 за 7-й</i><em id="stem">600/нед</em></span></label>
@@ -427,7 +427,7 @@ const baseDays=Math.max(0,Math.floor((end-from)/864e5));
 
 let goal=150;
 function setGoal(g){goal=g;document.querySelectorAll('#goals button').forEach(x=>x.classList.toggle('on',+x.dataset.g===g));$('gcWrap').classList.toggle('on',g===0)}
-const ex={a:0,b:0,e:0,o:6,w:0}, OV={0:0,4:200,5:300,6:400};
+const ex={a:0,b:0,e:0,o:0,w:0}, OV={0:0,4:200,5:300,6:400};
 const KEY='winterPass';
 // бонус сервера к любому заработку (задания, события, онлайн, недельные, стрик)
 const SV={Blaine:1,Mirror:1,Chiliad:1,Eclipse:1,Rockford:1.2,Downtown:1.1,Murrieta:1.1,Redwood:1.2};
