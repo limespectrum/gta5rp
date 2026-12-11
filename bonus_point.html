@@ -4235,6 +4235,12 @@ body.char2-active .filter-btn.active[data-col="col-fraction"]:hover {
           <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
+      <a href="./winter_pass" class="winter-pass-btn" title="Зимний пропуск" aria-label="Зимний пропуск">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.5 9.5L6 12l-2.5 2.5M20.5 9.5L18 12l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
       </div>
     </div>
   </div>
@@ -4519,12 +4525,6 @@ body.char2-active .filter-btn.active[data-col="col-fraction"]:hover {
         <span class="date-main" id="dateMainText">—</span>
 <span class="date-online"><span class="online-dot-mini"></span><span id="onlineCount">—</span> онлайн</span>
       </span>
-      <a href="./winter_pass" class="winter-pass-btn" title="Зимний пропуск" aria-label="Зимний пропуск">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.5 9.5L6 12l-2.5 2.5M20.5 9.5L18 12l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
     </div>
 
     <!-- Компактная группа "Выполнено / Осталось", прижата вправо -->
@@ -5724,15 +5724,13 @@ loadHiddenColumns();
 body.char2-active .date-online { color: rgba(100, 255, 140, 0.55); }
 
 
-  /* ── Неоновая снежинка «Зимний пропуск» справа от даты ── */
-  .date-info { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .date-display { position: relative; }
+  /* ── Неоновая снежинка «Зимний пропуск» после кастомизации ── */
   .winter-pass-btn {
-    pointer-events: auto;
-    position: absolute;
-    left: calc(100% + 10px);
-    top: 50%;
-    transform: translateY(-50%);
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
     width: 38px;
     height: 38px;
     min-width: 38px;
@@ -5748,7 +5746,7 @@ body.char2-active .date-online { color: rgba(100, 255, 140, 0.55); }
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
-    z-index: 4;
+    flex-shrink: 0;
     box-shadow:
       0 0 7px rgba(125,220,255,0.82),
       0 0 16px rgba(64,178,255,0.62),
@@ -5778,7 +5776,7 @@ body.char2-active .date-online { color: rgba(100, 255, 140, 0.55); }
       inset 0 0 10px rgba(210,248,255,0.22);
   }
   .winter-pass-btn:hover svg { transform: rotate(60deg) scale(1.08); }
-  .winter-pass-btn:active { transform: translateY(-50%) scale(0.92); }
+  .winter-pass-btn:active { transform: scale(0.92); }
   @keyframes winterIcePulse {
     0%, 100% {
       filter: brightness(0.95);
@@ -5798,33 +5796,12 @@ body.char2-active .date-online { color: rgba(100, 255, 140, 0.55); }
     }
   }
   @media (max-width: 700px) {
-    .date-display {
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 2px;
-    }
     .winter-pass-btn {
-      left: calc(100% + 6px);
-      top: 50%;
-      transform: translateY(-50%);
       width: 32px;
       height: 32px;
       min-width: 32px;
-      bottom: auto;
     }
     .winter-pass-btn svg { width: 19px; height: 19px; }
-    .winter-pass-btn:active { transform: translateY(-50%) scale(0.92); }
-  }
-  @media (max-width: 370px) {
-    .date-display { gap: 8px; padding: 4px 8px; }
-    .winter-pass-btn {
-      left: calc(100% + 4px);
-      width: 30px;
-      height: 30px;
-      min-width: 30px;
-    }
-    .winter-pass-btn svg { width: 18px; height: 18px; }
   }
 
 /* Онлайн-счётчик — кликабельный */
