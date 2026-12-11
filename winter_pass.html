@@ -268,6 +268,18 @@ div.f{display:block;font-size:13px;color:var(--mute)}
 
 /* переключатель темы */
 .tbtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;padding:0;border-radius:999px;background:linear-gradient(135deg,rgba(57,224,255,.28),rgba(0,120,255,.2));border:1px solid rgba(57,224,255,.65);color:#fff;font:600 14px/1 var(--b);cursor:pointer;flex:none;white-space:nowrap;box-shadow:0 0 0 0 rgba(57,224,255,.5),0 0 18px rgba(57,224,255,.35),inset 0 1px 1px rgba(255,255,255,.3);animation:tbp 2.8s ease-in-out infinite;transition:transform .15s,background .15s}
+.bpbtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;height:42px;padding:0 18px 0 14px;border-radius:999px;background:var(--in);border:1px solid var(--line);color:var(--text);font:700 13px/1 var(--b);letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:inset 0 1px 1px rgba(255,255,255,.08);transition:border-color .18s,background .18s,box-shadow .18s,transform .15s}
+.bpbtn svg{width:17px;height:17px;flex:none;color:var(--aur);transition:transform .2s}
+.bpbtn:hover{border-color:var(--aur);background:rgba(94,234,212,.1);box-shadow:0 0 16px rgba(94,234,212,.2),inset 0 1px 1px rgba(255,255,255,.1)}
+.bpbtn:hover svg{transform:scale(1.12)}
+.bpbtn:active{transform:scale(.97)}
+.bpbtn:focus-visible{outline:2px solid var(--aur);outline-offset:2px}
+.bpbtn+.tbtn{margin-left:0}
+html[data-theme="glass"] .bpbtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 1px rgba(255,255,255,.14)}
+html[data-theme="glass"] .bpbtn:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.12);box-shadow:0 0 16px rgba(255,61,139,.25),inset 0 1px 1px rgba(255,255,255,.2)}
+html[data-theme="glass"] .bpbtn svg{color:#fff}
+@media(max-width:420px){.bpbtn{height:38px;padding:0 13px 0 11px;gap:6px;font-size:12px;letter-spacing:.04em}.bpbtn svg{width:15px;height:15px}}
+@media(max-width:350px){.bpbtn svg{display:none}.bpbtn{padding:0 12px}}
 .tbtn:hover{transform:scale(1.06);background:linear-gradient(135deg,rgba(57,224,255,.45),rgba(0,120,255,.35))}
 .tbtn:active{transform:scale(.96)}
 .tbtn svg{width:20px;height:20px;flex:none}
@@ -337,6 +349,7 @@ html .srv-m,html[data-theme="glass"] .srv-m{background:#101522;-webkit-backdrop-
 <div class="wrap">
 <div class="top">
   <h1><i>ЗИМНИЙ ПРОПУСК</i> <i class="o">GTA 5 RP</i></h1>
+  <a class="bpbtn" href="/bonus_point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>ФАРМ BP</span></a>
   <button type="button" class="tbtn" id="themeBtn" aria-label="Сменить тему оформления" title="Сменить тему">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
     <svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/></svg>
