@@ -423,7 +423,7 @@ let sy=today.getFullYear(); if(today.getMonth()<=2) sy--;
 let start=new Date(sy,11,1), end=new Date(sy+1,2,1);
 if(today>end){start=new Date(sy+1,11,1);end=new Date(sy+2,2,1)}
 const from=today<start?start:today;
-const baseDays=Math.floor((end-from)/864e5)+1;
+const baseDays=Math.max(0,Math.floor((end-from)/864e5));
 
 let goal=150;
 function setGoal(g){goal=g;document.querySelectorAll('#goals button').forEach(x=>x.classList.toggle('on',+x.dataset.g===g));$('gcWrap').classList.toggle('on',g===0)}
@@ -441,7 +441,7 @@ function sim(base,mode,sd,days,target,wk,m){m=m||1; // возвращает {tot
   for(let i=0;i<days;i++){let g=base;if(mode===2){s=s%7+1;g+=s===7?300:50}else{s=0;if(mode===1)g+=50}t+=(g+(wk?wk[i]:0))*m;if(reach<0&&t>=target)reach=i+1}
   return {total:t,reach};
 }
-const hd=Math.floor((end-today)/864e5)+1;
+const hd=Math.max(0,Math.floor((end-today)/864e5));
 const pl=n=>n%10==1&&n%100!=11?'ДЕНЬ':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'ДНЯ':'ДНЕЙ';
 const el=Math.max(0,Math.min(100,(today-start)/(end-start)*100)),rem=100-el,pf=$('pbFill');$('endPct').textContent='прошло '+Math.round(el)+'%';
 pf.style.width=el+'%';
