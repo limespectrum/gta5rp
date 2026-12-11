@@ -4244,21 +4244,6 @@ body.char2-active .filter-btn.active[data-col="col-fraction"]:hover {
     </div>
 
     <div class="right-group" style="display:flex; align-items:center; gap: 14px;">
-      <span id="userNameDisplay" style="
-        font-family: monospace;
-        font-size: 1.15rem;
-        font-weight: 900;
-        letter-spacing: 5px;
-        text-transform: uppercase;
-        background: linear-gradient(135deg, #00eeff, #cc44ff, #ffdd00);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 10px rgba(0,220,255,0.6));
-        user-select: none;
-        cursor: default;
-        white-space: nowrap;
-      "></span>
       <div class="bp-account-row">
       <!-- Profile dropdown wrapper -->
       <div id="profileDropdownWrap" style="position:relative;display:inline-block;">
@@ -4413,7 +4398,7 @@ body.char2-active .filter-btn.active[data-col="col-fraction"]:hover {
           const menu = document.getElementById('profileMenu');
           const btn = document.getElementById('profileBtn');
           const rect = btn.getBoundingClientRect();
-          const menuW = 180;
+          const menuW = menu.offsetWidth || 200;
           let left = rect.right - menuW;
           if (left < 8) left = 8;
           const top = rect.bottom + 8;
@@ -4433,9 +4418,9 @@ body.char2-active .filter-btn.active[data-col="col-fraction"]:hover {
             chevron.style.transform = 'rotate(0deg)';
             btn.classList.remove('open-state');
           } else {
+            menu.style.display = 'block';
             positionProfileMenu();
             menu.classList.add('open');
-            menu.style.display = 'block';
             chevron.style.transform = 'rotate(180deg)';
             btn.classList.add('open-state');
           }
@@ -7346,7 +7331,30 @@ document.getElementById('resetConfirmApply').addEventListener('click', () => {
   box-shadow: 0 8px 32px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06) inset;
   overflow: hidden;
   z-index: 999999;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 16px));
 ">
+  <div style="padding: 14px 20px 12px; text-align: center;">
+    <span id="userNameDisplay" style="
+      display: block;
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #00eeff, #cc44ff, #ffdd00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(0,220,255,0.6));
+      user-select: none;
+      cursor: default;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    "></span>
+  </div>
+  <div style="height:1px;background:rgba(255,255,255,0.12);"></div>
   <button onclick="openSettings(event)" class="profile-settings-btn">
     <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.75;flex-shrink:0;">
       <circle cx="7" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.4"/>
