@@ -4518,7 +4518,7 @@ body.char2-active .filter-btn.active[data-col="col-fraction"]:hover {
           <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           <path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.5 9.5L6 12l-2.5 2.5M20.5 9.5L18 12l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>Пропуск</span>
+        <span>Зимний пропуск</span>
       </a>
     </div>
 
@@ -5728,41 +5728,54 @@ body.char2-active .date-online { color: rgba(100, 255, 140, 0.55); }
     left: 100%;
     top: 50%;
     transform: translateY(-50%);
-    margin-left: 4px;
+    margin-left: 14px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 28px;
-    padding: 0 12px 0 10px;
+    height: 34px;
+    padding: 0 15px 0 12px;
     border-radius: 999px;
-    border: 1px solid rgba(170,225,255,0.4);
-    background: rgba(120,200,255,0.08);
-    color: #cfeeff;
+    border: 1.5px solid rgba(165,215,255,0.75);
+    background: linear-gradient(135deg, rgba(95,175,220,0.28), rgba(85,125,175,0.22));
+    color: #effaff;
     font-family: monospace;
-    font-size: 0.64rem;
-    font-weight: 800;
-    letter-spacing: 1.2px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.35px;
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
+    box-shadow:
+      0 4px 14px rgba(78,150,210,0.16),
+      inset 0 1px 0 rgba(255,255,255,0.12);
+    text-shadow: 0 1px 6px rgba(170,225,255,0.35);
     transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
   }
   .winter-pass-btn svg { flex-shrink: 0; transition: transform 0.4s ease; }
   .winter-pass-btn:hover {
-    border-color: rgba(210,240,255,0.9);
-    background: rgba(130,210,255,0.18);
+    border-color: rgba(210,240,255,0.95);
+    background: linear-gradient(135deg, rgba(115,190,235,0.38), rgba(95,145,195,0.32));
     color: #fff;
-    box-shadow: 0 0 12px rgba(150,220,255,0.35);
+    box-shadow:
+      0 6px 18px rgba(78,150,210,0.24),
+      0 0 10px rgba(150,220,255,0.18),
+      inset 0 1px 0 rgba(255,255,255,0.16);
   }
   .winter-pass-btn:hover svg { transform: rotate(60deg); }
   .winter-pass-btn:active { transform: translateY(-50%) scale(0.96); }
-  /* планшет: места рядом с правым блоком мало — только иконка */
+  /* планшет: сохраняем название, немного уменьшая кнопку */
   @media (min-width: 701px) and (max-width: 1150px) {
-    .winter-pass-btn { width: 28px; padding: 0; justify-content: center; }
-    .winter-pass-btn span { display: none; }
+    .winter-pass-btn {
+      height: 32px;
+      margin-left: 8px;
+      padding: 0 10px;
+      gap: 5px;
+      font-size: 0.58rem;
+      letter-spacing: 0.8px;
+    }
   }
   @media (max-width: 700px) {
     .date-display { flex-direction: row; justify-content: center; align-items: center; gap: 12px; }
