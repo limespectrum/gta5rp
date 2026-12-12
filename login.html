@@ -642,7 +642,7 @@
     sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import {
-    getDatabase, ref, get, set as dbSet, update as dbUpdate
+    getDatabase, ref, get, set as dbSet, update as dbUpdate, serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
   const firebaseConfig = {
@@ -658,11 +658,15 @@
   const authApp = initializeApp(firebaseConfig, "authApp");
   const auth = getAuth(authApp);
   const db = getDatabase(authApp);
+  auth.languageCode = 'ru'; // письма Firebase на русском
 
   // ── Куда отправлять после успешного входа ──
   const DEFAULT_REDIRECT = './';
   const params = new URLSearchParams(window.location.search);
-  const redirectTo = params.get('redirect') || DEFAULT_REDIRECT;
+  // Разрешаем переход только внутри своего сайта (защита от ?redirect=javascript:... и чужих адресов)
+  const redirectUrl = new URL(params.get('redirect') || DEFAULT_REDIRECT, window.location.href);
+  const redirectTo = redirectUrl.origin === window.location.origin
+    && /^https?:$/.test(redirectUrl.protocol) ? redirectUrl.href : DEFAULT_REDIRECT;
   const mode = params.get('mode');
   const oobCode = params.get('oobCode');
 
@@ -1081,16 +1085,28 @@
       try {
         if (!ident.includes('@')) {
           const snap = await get(ref(db, 'loginEmails/' + ident.toUpperCase()));
-          if (snap.exists()) email = snap.val();
-          else email = null;
+          email = snap.exists() ? snap.val() : null;
         }
         if (email) {
-          await sendPasswordResetEmail(auth, email, { url: CONTINUE_URL });
+          try {
+            await sendPasswordResetEmail(auth, email, { url: CONTINUE_URL });
+          } catch (e) {
+            // Домен не добавлен в Authorized domains — шлём письмо без ссылки возврата
+            if (!/continue-uri/.test(e.code || '')) throw e;
+            console.warn('Ссылка возврата отклонена:', e.code, CONTINUE_URL);
+            await sendPasswordResetEmail(auth, email);
+          }
         }
       } catch (e) {
-        // Намеренно не показываем, что аккаунт не найден — не палим базу пользователей
+        console.error('Ошибка восстановления пароля:', e);
+        // user-not-found не показываем, чтобы не раскрывать базу пользователей
+        if (e.code !== 'auth/user-not-found') {
+          forgotError.textContent = '✕ НЕ УДАЛОСЬ ОТПРАВИТЬ: ' + (e.code || e.message);
+          forgotSubmit.disabled = false;
+          return;
+        }
       }
-      forgotSuccess.textContent = '✓ ЕСЛИ АККАУНТ НАЙДЕН — ССЫЛКА ОТПРАВЛЕНА НА ПОЧТУ';
+      forgotSuccess.textContent = '✓ ЕСЛИ АККАУНТ НАЙДЕН — ССЫЛКА ОТПРАВЛЕНА. ПРОВЕРЬ И СПАМ';
       forgotSubmit.disabled = false;
     }
     forgotSubmit.addEventListener('click', tryForgot);
