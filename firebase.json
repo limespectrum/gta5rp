@@ -6,6 +6,14 @@
     "redirects": [
       { "source": "/gta5rp_bp", "destination": "/bonus_point", "type": 301 }
     ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      }
+    ],
     "ignore": ["firebase.json", "vercel.json", "**/.*", "**/node_modules/**"]
   }
 }
