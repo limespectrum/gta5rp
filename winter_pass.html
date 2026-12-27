@@ -400,27 +400,6 @@ html[data-theme="glass"] #setP .er{background:#1a1d2b}
 .ms li.one{grid-column:1/-1;text-align:center}
 @media(min-width:861px){.grid>div:last-child>.rcol{align-self:stretch}.ms{flex:1}}
 html[data-theme="glass"] .ms{background:rgba(255,255,255,.025);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 1px rgba(255,255,255,.15)}
-/* событие Х2 */
-.x2{display:grid;justify-items:center;gap:1px;padding-left:18px;border-left:1px solid var(--line);white-space:nowrap}
-.x2[hidden]{display:none}
-.x2 p{display:flex;align-items:center;gap:8px;margin:0}
-.x2 b{font:800 28px/1 var(--h);color:#ffd84d;animation:x2pulse 1.8s ease-in-out infinite}
-.x2 strong{font:700 17px/1 var(--h);color:#2fb8ff;text-shadow:0 0 10px rgba(0,179,255,.55)}
-.x2 span,.x2 em{font:500 11px/1.35 var(--b);color:var(--mute)}
-.x2 em{font-style:normal;color:var(--text);font-variant-numeric:tabular-nums}
-@keyframes x2pulse{0%,100%{transform:scale(1);text-shadow:0 0 6px rgba(255,216,77,.35)}50%{transform:scale(1.1);text-shadow:0 0 18px rgba(255,216,77,.9)}}
-#myDay .x2old{font-size:.65em;opacity:.55;margin-right:4px}
-#myDay .x2new{color:#ffd84d;-webkit-text-fill-color:#ffd84d;white-space:nowrap}
-html.x2on #stem{color:#ffd84d!important}
-html.x2on .ev{color:#ffd84d}
-@media(max-width:640px){
-html .top:has(.x2:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px}
-html .top:has(.x2:not([hidden])) h1{grid-area:1/1}
-html .top:has(.x2:not([hidden])) .bpbtn{grid-area:1/2;justify-self:end;margin:0}
-html .top .x2{grid-area:2/1;padding:0;border:0}
-html .top:has(.x2:not([hidden])) .tbtn{grid-area:2/2;justify-self:end;margin:0}
-}
-@media(prefers-reduced-motion:reduce){.x2 b{animation:none}}
 </style>
 <script>try{var t=localStorage.getItem("wpTheme");document.documentElement.dataset.theme=t==="glass"?"glass":"classic"}catch(e){document.documentElement.dataset.theme="classic"}</script>
 </head>
@@ -430,7 +409,6 @@ html .top:has(.x2:not([hidden])) .tbtn{grid-area:2/2;justify-self:end;margin:0}
 <div class="wrap">
 <div class="top">
   <h1><i>ЗИМНИЙ ПРОПУСК</i> <i class="o">GTA 5 RP</i></h1>
-  <div class="x2" id="x2" hidden><p><b>Х2</b><strong>СНЕЖИНКИ</strong></p><span>28 дек – 3 янв, до 7:00 (МСК)</span><em id="x2Left"></em></div>
   <a class="bpbtn" href="/bonus_point"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>ФАРМ BP</span></a>
   <button type="button" class="tbtn" id="themeBtn" aria-label="Сменить тему оформления" title="Сменить тему">
     <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
@@ -499,7 +477,7 @@ html .top:has(.x2:not([hidden])) .tbtn{grid-area:2/2;justify-self:end;margin:0}
 <div class="verdict ok" id="verdict">
   <div class="vh" aria-live="polite"><div class="vk">Прогноз</div><div class="t" id="vt"></div><p id="vp"></p></div>
   <div class="tp">
-    <div class="tc"><div class="tl" id="myDayL">Твой темп в день</div><b id="myDay">—</b></div>
+    <div class="tc"><div class="tl">Твой темп в день</div><b id="myDay">—</b></div>
     <div class="tc"><div class="tl">Нужно в день</div><b id="reqDay">—</b></div>
     <div class="tc"><div class="tl">Осталось до цели</div><b id="need">—</b></div>
   </div>
@@ -542,20 +520,13 @@ function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return;$
 
 // mode: 0 — без стрика, 1 — по 50 в день без бонуса, 2 — полный стрик (50 в день, 300 за 7-й)
 // first — что осталось на сегодня: {base, all: будут ли закрыты все 10, streakDone: стрик уже засчитан}
-// событие Х2 на снежинки
-// новые даты акции меняются здесь и в тексте блока #x2
-const X2_FROM=Date.parse('2026-12-28T07:00:00+03:00');
-const X2_TO=Date.parse('2027-01-03T07:00:00+03:00');
-// d — игровой день, он начинается в 7:00 МСК (04:00 UTC)
-let X2_OFF=false; // для расчёта темпа без акции
-const xDay=d=>{if(X2_OFF)return 1;const t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),4);return t>=X2_FROM&&t<X2_TO?2:1};
 function sim(base,mode,sd,days,target,wk,m,first,hasStreak){m=m||1; // возвращает {total, reach}
   let t=0,s=sd,reach=-1;
   for(let i=0;i<days;i++){
     let g=base,md=mode,counted=false;
     if(i===0&&first){g=first.base;counted=first.streakDone;md=first.all?(hasStreak?2:1):0}
     if(!counted){if(md===2){s=s%7+1;g+=s===7?300:50}else{s=0;if(md===1)g+=50}}
-    t+=(g+(wk?wk[i]:0))*m*xDay(new Date(from.getFullYear(),from.getMonth(),from.getDate()+i));if(reach<0&&t>=target)reach=i+1}
+    t+=(g+(wk?wk[i]:0))*m;if(reach<0&&t>=target)reach=i+1}
   return {total:t,reach};
 }
 const hd=Math.max(0,Math.floor((end-today)/864e5));
@@ -585,19 +556,19 @@ function calc(){
   const base=ex.a*180+ex.b*60+ex.e*140+OV[ex.o];
   // стрик засчитывается только если выполнены все 10 ежедневных заданий
   const allDaily=ex.a===4&&ex.b===6, mode=!allDaily?0:($('streak').checked?2:1);
-  const sm=SV[$('srv').value]||1, dm=sm*xDay(today); // dm — для сумм за сегодня
+  const sm=SV[$('srv').value]||1;
   $('srvN').textContent=$('srv').value;
   document.querySelectorAll('.srv-o').forEach(o=>{const on=o.dataset.n===$('srv').value;o.classList.toggle('on',on);o.setAttribute('aria-selected',on)});
-  document.querySelectorAll('[data-b]').forEach(e=>e.textContent=fmt(+e.dataset.b*dm));
+  document.querySelectorAll('[data-b]').forEach(e=>e.textContent=fmt(+e.dataset.b*sm));
   const sd=Math.min(6,Math.max(0,+$('sd').value||0));
-  ['a','b','e','w'].forEach(k=>{const m={a:4,b:6,e:2,w:5}[k],p={a:180,b:60,e:140,w:400}[k];$('v'+k).textContent=ex[k];$('e'+k).textContent=fmt(ex[k]*p*dm);
+  ['a','b','e','w'].forEach(k=>{const m={a:4,b:6,e:2,w:5}[k],p={a:180,b:60,e:140,w:400}[k];$('v'+k).textContent=ex[k];$('e'+k).textContent=fmt(ex[k]*p*sm);
     const bs=document.querySelectorAll('.xstp[data-k="'+k+'"] .xb');bs[0].disabled=ex[k]<=0;bs[1].disabled=ex[k]>=m;bs[0].closest('.er').classList.toggle('max',ex[k]>=m)});
-  $('eo').textContent=fmt(OV[ex.o]*dm);
+  $('eo').textContent=fmt(OV[ex.o]*sm);
   document.querySelector('.er.o').classList.toggle('max',ex.o===6);
   document.querySelectorAll('#onl button').forEach(b=>b.classList.toggle('on',+b.dataset.o===ex.o));
   $('streak').disabled=!allDaily;$('stChip').classList.toggle('off',!allDaily);
-  $('sti').textContent=!allDaily?'нужны все 10 заданий':mode===2?fmt(50*dm)+' в день, '+fmt(300*dm)+' за 7-й':fmt(50*dm)+' в день, без бонуса '+fmt(300*dm);
-  $('stem').textContent=!allDaily?'0':mode===2?fmt(600*dm)+'/нед':fmt(350*dm)+'/нед';
+  $('sti').textContent=!allDaily?'нужны все 10 заданий':mode===2?fmt(50*sm)+' в день, '+fmt(300*sm)+' за 7-й':fmt(50*sm)+' в день, без бонуса '+fmt(300*sm);
+  $('stem').textContent=!allDaily?'0':mode===2?fmt(600*sm)+'/нед':fmt(350*sm)+'/нед';
   $('sd').disabled=mode!==2;$('sdw').style.opacity=mode===2?1:.45;
   const N=need(L,c,T);
   // сегодня досчитываем только остаток: план минус уже сделанное
@@ -609,7 +580,7 @@ function calc(){
     const k=cur?Math.max(0,n-done.w):n;cur=false;return k*400})};
   const mine=sim(base,mode,sd,baseDays,N,wkArr(ex.w),sm,live?left(ex):null,$('streak').checked),
     max=sim(1760,2,sd,baseDays,N,wkArr(5),sm,live?left(DMAX):null,true);
-  paintToday(dm,left(ex),wkArr);
+  paintToday(sm,left(ex),wkArr);
   // ближайшие рубежи: +25, +50, +75, +100 уровней, но не выше 200
   const marks=[...new Set([25,50,75,100].map(n=>Math.min(200,L+n)))].filter(lv=>lv>L);
   $('msList').innerHTML=marks.length?marks.map(lv=>{
@@ -623,15 +594,7 @@ function calc(){
   const reqDay=days?N/days:N, myDay=days?mine.total/days:0, maxDay=days?max.total/days:0;
   $('need').textContent=fmt(N); $('reqDay').textContent=N?fmt(reqDay):'0';
   rq.className=(N===0||mine.reach>0)?'ok':(mine.total>=N*0.85?'near':'far');
-  $('myDay').textContent=fmt(myDay);
-  $('myDayL').textContent=Date.now()>=X2_FROM&&Date.now()<X2_TO?'Твой темп в день при Х2':'Твой темп в день';
-  // временно, пока идёт Х2: обычный темп зачёркнут, рядом удвоенный
-  if(Date.now()>=X2_FROM&&Date.now()<X2_TO&&days){
-    X2_OFF=true;
-    const plain=sim(base,mode,sd,baseDays,N,wkArr(ex.w),sm,live?left(ex):null,$('streak').checked).total/days;
-    X2_OFF=false;
-    $('myDay').innerHTML='<s class="x2old">'+fmt(plain)+'</s> <span class="x2new">'+fmt(plain*2)+'</span>';
-  } 
+  $('myDay').textContent=fmt(myDay); 
   // вердикт
   const v=$('verdict');let cls,t,p;
   const fin=d=>{const x=new Date(from.getTime()+(d-1)*864e5);return x.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})};
@@ -747,25 +710,6 @@ requestAnimationFrame(loop)})()})();
   const set=t=>{root.dataset.theme=t;paint(t);try{localStorage.setItem('wpTheme',t)}catch(e){}};
   paint(root.dataset.theme);
   btn.onclick=()=>set(root.dataset.theme==='glass'?'classic':'glass');
-})();
-
-// таймер события Х2
-(function(){
-  const box=$('x2'),out=$('x2Left');
-  const w=(n,a,b,c)=>n+' '+(n%10===1&&n%100!==11?a:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?b:c);
-  let was=null;
-  function tick(){
-    const now=Date.now(),on=now>=X2_FROM&&now<X2_TO;
-    box.hidden=!on;
-    document.documentElement.classList.toggle('x2on',on);
-    if(on){
-      const min=Math.ceil((X2_TO-now)/6e4),d=Math.floor(min/1440),h=Math.floor(min/60),m=min%60;
-      out.textContent='Осталось '+(min>=1440?w(d,'день','дня','дней'):(h?w(h,'час','часа','часов')+' ':'')+w(m,'минута','минуты','минут'));
-    }
-    if(was!==null&&was!==on)calc();
-    was=on;
-  }
-  tick();setInterval(tick,1000);
 })();
 </script>
 </body>
